@@ -1,12 +1,16 @@
-QA-best-practises
+# QA-best-practises
 
-Purpose of this document
+## Purpose of this document
 This is a summary of QA practices Futurice uses and recommends to be used. It is not supposed to be a detailed description and sometimes cannot fully be used of all tasks but as an overview of the most important QA processes and a list of good practices that should be used.
 
-For the purpose of the clarity this document does not describe an error or incident process (i.e. a new bug is found from production). 2. QA practices
+For the purpose of the clarity this document does not describe an error or incident process (i.e. a new bug is found from production). 
+
+### 2. QA practices
 
 Everybody in Futurice team has QA responsibilities, even if there is a named QA manager or QA specialists. To Futurice QA means three things.
-1) The service runs as expected and is considered to be created with good practices. 2) The service can be easily and cost efficiently maintained and operated. 3) The service can be continuously improved and modified cost efficiently
+1) The service runs as expected and is considered to be created with good practices. 
+2) The service can be easily and cost efficiently maintained and operated. 
+3) The service can be continuously improved and modified cost efficiently
 
 On high level QA work and practices can be divided into two processes. 1) QA during agile sprints 2) QA during deployment process
 
