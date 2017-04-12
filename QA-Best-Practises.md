@@ -40,15 +40,36 @@ One of the principles of agile is that the master code branch should always be p
 
 2) Before the feature branch can be merged to the master branch, it must pass a list of actions, requirements and practices called Definition of Done (DoD). This is defined together with the customer PO and the development team and can be modified during project should project needs change.
 
-2.1.1 DoD example for a project · Manual regression test case (usually UI test cases) have been updated for the smoke / sanity checks (Test manager) · Automated unit test cases have been written (Developer) · Feature development is completed. Acceptance criteria of the story have been fulfilled (Developer) · Code review (both feature and test cases) is done by another developer (developer) · Functional test cases have been passed in Demo environment (Automated & manual) · The user story (feature) has been approved (Product Owner) *1 · Integration tests done against stub/mockups, e2e when possible *2 · Concept documentation updated (Product Owner) *3 · All other documentation has been updated (Led by project manager) · All documentation changes have been reviewed and approved (customer / PO) *4 · Feature branch merged successfully to Master branch (Developer) · Automated tests passed in Test environment (Updated and run automatically by CI) · Functional tests passed in test environment / Exploratory tests have been done (Led by test manager)
+2.1.1 DoD example for a project 
+· Manual regression test case (usually UI test cases) have been updated for the smoke / sanity checks (Test manager) 
+· Automated unit test cases have been written (Developer) 
+· Feature development is completed. Acceptance criteria of the story have been fulfilled (Developer) 
+· Code review (both feature and test cases) is done by another developer (developer) · Functional test cases have been passed in Demo environment (Automated & manual) 
+· The user story (feature) has been approved (Product Owner) *1 
+· Integration tests done against stub/mockups, e2e when possible *2 
+· Concept documentation updated (Product Owner) *3 
+· All other documentation has been updated (Led by project manager) 
+· All documentation changes have been reviewed and approved (customer / PO) *4 
+· Feature branch merged successfully to Master branch (Developer) 
+· Automated tests passed in Test environment (Updated and run automatically by CI) 
+· Functional tests passed in test environment / Exploratory tests have been done (Led by test manager)
 
-Following items in proposed DoD have been bolded due 1) Acceptance of the user story here means that the PO is happy with the design, UX and UI of a user story. In practice this means that once the user story is approved it can still have QA issues (performance, bugs etc). It should be noted that new POs, especially in an organization where agile methods have not been used before, have often found this responsibility quite heavy and challenging. Traditionally similar approvals are made during project steering groups. 2) Usually it’s very difficult to run these in Demo environment due to security policies / high overhead of maintaining this. TEST environment should be integrated with appropriate test environment 3) Similar to the first item. In traditional project methods this is usually done by Vendor’s PM after approvals have been made during project steering group. In agile concept documentation is normally not maintained at all. However as the concept documentation is most likely an acceptance criteria of this project it needs to be maintained to showcase the changes that we have made during the project. 4) Approval of the documentation should be part of DoD especially initially. Each organization has their own documentation practices and the purpose of this is to ensure that we start doing it “right” from the very beginning.
+Following items in proposed DoD have been bolded due 
+1) Acceptance of the user story here means that the PO is happy with the design, UX and UI of a user story. In practice this means that once the user story is approved it can still have QA issues (performance, bugs etc). It should be noted that new POs, especially in an organization where agile methods have not been used before, have often found this responsibility quite heavy and challenging. Traditionally similar approvals are made during project steering groups.
+ 
+2) Usually it’s very difficult to run these in Demo environment due to security policies / high overhead of maintaining this. TEST environment should be integrated with appropriate test environment
+ 
+3) Similar to the first item. In traditional project methods this is usually done by Vendor’s PM after approvals have been made during project steering group. In agile concept documentation is normally not maintained at all. However as the concept documentation is most likely an acceptance criteria of this project it needs to be maintained to showcase the changes that we have made during the project.
+ 
+4) Approval of the documentation should be part of DoD especially initially. Each organization has their own documentation practices and the purpose of this is to ensure that we start doing it “right” from the very beginning.
 
 2.2 Web / server specific QA during deployment process
 
 The deployment process is a process how new release (or a version in master branch) is deployed to production. For this process there are three relevant environments.
 
-1) TEST. The test environment contains a single instance for the frontend. CI automatically updates the latest version of master branch here. The purpose of this environment is to test and validate that user stories are complete and systematically run regression testing (unit tests). 2) QA. The QA environment should be as close as possible to the production environment. Therefore, it uses two instances for the frontend, connected to an Elastic Load Balancer (ELB). This is used prior to pushing updates to production environment, to run regression testing and acceptance testing by the customer. 3) PROD. The production environment makes use of two or more frontend instances (behind an Elastic Load Balancer) to provide scalability and high availability of the public-facing website.
+1) TEST. The test environment contains a single instance for the frontend. CI automatically updates the latest version of master branch here. The purpose of this environment is to test and validate that user stories are complete and systematically run regression testing (unit tests). 
+2) QA. The QA environment should be as close as possible to the production environment. Therefore, it uses two instances for the frontend, connected to an Elastic Load Balancer (ELB). This is used prior to pushing updates to production environment, to run regression testing and acceptance testing by the customer. 
+3) PROD. The production environment makes use of two or more frontend instances (behind an Elastic Load Balancer) to provide scalability and high availability of the public-facing website.
 
 Continuous Integration (CI) server is used for automated tests and deploying code to environments. Automated tests are run always when any of these environments are updated.
 
